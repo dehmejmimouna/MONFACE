@@ -1,0 +1,20 @@
+{% extends "monface_app/base.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+
+<h2>Inscription Étudiant</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">S'inscrire</button>
+</form>
+
+<p>Vous avez déjà un compte ?</p>
+<a href="{% url 'login' %}">Se connecter</a>
+
+{% endblock %}

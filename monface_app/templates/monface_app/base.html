@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}MonFace - Le Réseau Social IDIA{% endblock %}</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; margin:
+0; padding: 0; }
+header { background-color: #1877f2; color: white; padding: 14px 28px; display: flex;
+justify-content: space-between; align-items: center; }
+header h2 { margin: 0; font-size: 1.5rem; }
+nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+.container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
+
+footer { text-align: center; color: #65676b; padding: 20px; font-size: 0.9em; margin-top: 40px; }
+
+</style>
+</head>
+<body>
+<header>
+<h2>MonFace</h2>
+<nav>
+<a href="{% url 'home' %}">Accueil</a>
+<a href="/profil/">Mon Profil</a>
+<a href="/admin/">Administration</a>
+</nav>
+</header>
+<main class="container">
+{% block content %}
+<!-- Le contenu spécifique s'insère ici -->
+{% endblock %}
+</main>
+<footer>
+<p>&copy; 2026 MonFace Inc. - Cours Django IDIA 2 (Prof. M. TAHRICHI)</p>
+</footer>
+</body>
+</html>

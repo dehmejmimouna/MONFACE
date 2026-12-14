@@ -1,0 +1,38 @@
+{% extends "monface_app/base.html" %}
+
+{% block title %}Accueil - MonFace{% endblock %}
+
+{% block content %}
+
+<h1>Bienvenue, {{ nom_utilisateur }} !</h1>
+
+<p>Statut : {{ statut }}</p>
+
+<p><a href="{% url 'publication' %}">Ajouter une publication</a></p>
+<p><a href="{% url 'profil' %}">Mon Profil</a></p>
+
+<h3>Fil d'actualité</h3>
+
+{% for pub in publications %}
+
+<div style="background:white; padding:15px; margin:10px 0; border-radius:8px;">
+
+    <strong>{{ pub.auteur.username }}</strong>
+
+    <p>{{ pub.contenu }}</p>
+    <p>Nombre de Likes : {{ pub.likes.count }}</p>
+
+<form method="POST" action="{% url 'like_publication' pub.id %}">
+    {% csrf_token %}
+    <button type="submit">J'aime / Je n'aime plus</button>
+</form>
+
+</div>
+
+{% empty %}
+
+<p>Aucune publication pour le moment.</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "monface_app/base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+
+<h2>Connexion à MonFace</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Se connecter</button>
+</form>
+
+<p>Vous n'avez pas de compte ?</p>
+<a href="{% url 'register' %}">Créer un compte</a>
+
+{% endblock %}

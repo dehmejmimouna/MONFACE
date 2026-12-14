@@ -1,0 +1,30 @@
+{% extends "monface_app/base.html" %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block content %}
+
+<h2>Modifier mon profil</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Email :</label>
+    <input type="email" name="email" value="{{ utilisateur.email }}" required>
+
+    <br><br>
+
+    <label>CNE :</label>
+    <input type="text" name="cne" value="{{ utilisateur.cne }}" required>
+
+    <br><br>
+
+    <label>Filière :</label>
+    <input type="text" name="filiere" value="{{ utilisateur.filiere }}" required>
+
+    <br><br>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+{% endblock %}
