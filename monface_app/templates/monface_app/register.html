@@ -1,20 +1,86 @@
 {% extends "monface_app/base.html" %}
 
-{% block title %}Inscription{% endblock %}
+{% block title %}Inscription - MonFace{% endblock %}
 
 {% block content %}
 
-<h2>Inscription Étudiant</h2>
+<div class="card" style="max-width:550px;margin:auto;">
+
+<h2 style="text-align:center;">Créer un compte</h2>
+
+<p style="text-align:center;color:#8993a5;">
+Rejoignez la communauté MonFace.
+</p>
 
 <form method="POST">
     {% csrf_token %}
 
-    {{ form.as_p }}
+    {{ form.non_field_errors }}
 
-    <button type="submit">S'inscrire</button>
+    <label>Type de compte</label>
+    {{ form.type_compte }}
+
+    <label>Nom d'utilisateur</label>
+    {{ form.username }}
+    {{ form.username.errors }}
+
+    <label>Email</label>
+    {{ form.email }}
+    {{ form.email.errors }}
+
+    <label>Mot de passe</label>
+    {{ form.password }}
+    {{ form.password.errors }}
+
+    <div id="etudiant">
+        <h3>Informations étudiant</h3>
+
+        <label>CNE</label>
+        {{ form.cne }}
+        {{ form.cne.errors }}
+
+        <label>Filière</label>
+        {{ form.filiere }}
+        {{ form.filiere.errors }}
+    </div>
+
+    <div id="employe">
+        <h3>Informations employé</h3>
+
+        <label>Matricule</label>
+        {{ form.somme }}
+        {{ form.somme.errors }}
+
+        <label>Département</label>
+        {{ form.departement }}
+        {{ form.departement.errors }}
+    </div>
+
+    <button type="submit" style="width:100%;">
+        S'inscrire
+    </button>
 </form>
 
-<p>Vous avez déjà un compte ?</p>
-<a href="{% url 'login' %}">Se connecter</a>
+<p style="text-align:center;">
+Déjà un compte ?
+<a href="{% url 'login' %}" class="link">Connexion</a>
+</p>
+
+</div>
+
+<script>
+const typeCompte = document.getElementById('id_type_compte');
+
+function afficherChamps() {
+    document.getElementById('etudiant').style.display =
+        typeCompte.value === 'Etudiant' ? 'block' : 'none';
+
+    document.getElementById('employe').style.display =
+        typeCompte.value === 'Employe' ? 'block' : 'none';
+}
+
+typeCompte.addEventListener('change', afficherChamps);
+afficherChamps();
+</script>
 
 {% endblock %}

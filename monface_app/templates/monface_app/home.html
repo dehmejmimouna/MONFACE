@@ -4,34 +4,98 @@
 
 {% block content %}
 
-<h1>Bienvenue, {{ nom_utilisateur }} !</h1>
+<div class="card">
+    <h1>Bienvenue sur MonFace !</h1>
 
-<p>Statut : {{ statut }}</p>
+    <h3>Bonjour {{ utilisateur.username }} !</h3>
 
-<p><a href="{% url 'publication' %}">Ajouter une publication</a></p>
-<p><a href="{% url 'profil' %}">Mon Profil</a></p>
+    <p>Bienvenue dans votre communauté.</p>
 
-<h3>Fil d'actualité</h3>
+    <a href="{% url 'publication' %}" class="btn">
+        + Nouvelle publication
+    </a>
+</div>
+
+<div class="card">
+    <h2>Mes amis ({{ amis.count }})</h2>
+
+    {% for ami in amis %}
+        <div style="padding:12px 0;border-bottom:1px solid #eee;">
+            <strong>{{ ami.username }}</strong>
+
+            <form method="POST"
+                  action="{% url 'supprimer_ami' ami.id %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button class="btn-light" type="submit">
+                    Supprimer
+                </button>
+            </form>
+        </div>
+    {% empty %}
+        <p>Vous n'avez pas encore d'amis.</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>Suggestions d'amis</h2>
+
+    {% for personne in suggestions %}
+        <div style="padding:12px 0;border-bottom:1px solid #eee;">
+            <strong>{{ personne.username }}</strong>
+
+            <form method="POST"
+                  action="{% url 'ajouter_ami' personne.id %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Ajouter</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>Aucune suggestion disponible.</p>
+    {% endfor %}
+</div>
+
+<h2>Fil d'actualité</h2>
 
 {% for pub in publications %}
 
-<div style="background:white; padding:15px; margin:10px 0; border-radius:8px;">
+<div class="publication" id ="publication-{{ pub.id }}">
 
     <strong>{{ pub.auteur.username }}</strong>
 
     <p>{{ pub.contenu }}</p>
-    <p>Nombre de Likes : {{ pub.likes.count }}</p>
 
-<form method="POST" action="{% url 'like_publication' pub.id %}">
-    {% csrf_token %}
-    <button type="submit">J'aime / Je n'aime plus</button>
-</form>
+    <p class="small-text">
+        {{ pub.date_publication|date:"d/m/Y H:i" }}
+    </p>
+
+    <form method="POST"
+          action="{% url 'like_publication' pub.id %}">
+        {% csrf_token %}
+
+        {% if utilisateur in pub.likes.all %}
+            <button type="submit" class="like-button liked">
+                ♥ Je n'aime plus
+            </button>
+        {% else %}
+            <button type="submit" class="like-button">
+                ♡ J'aime
+            </button>
+        {% endif %}
+    </form>
+
+    <p class="small-text">
+        {{ pub.likes.count }} J'aime
+    </p>
 
 </div>
 
 {% empty %}
 
-<p>Aucune publication pour le moment.</p>
+<div class="card">
+    Aucune publication pour le moment.
+</div>
 
 {% endfor %}
 

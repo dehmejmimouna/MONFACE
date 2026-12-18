@@ -2,38 +2,218 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}MonFace - Le Réseau Social IDIA{% endblock %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{% block title %}MonFace{% endblock %}</title>
+
 <style>
-body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; margin:
-0; padding: 0; }
-header { background-color: #1877f2; color: white; padding: 14px 28px; display: flex;
-justify-content: space-between; align-items: center; }
-header h2 { margin: 0; font-size: 1.5rem; }
-nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
-nav a:hover { text-decoration: underline; }
-.container { max-width: 800px; margin: 30px auto; padding: 0 15px; }
+* {
+    box-sizing: border-box;
+}
 
-footer { text-align: center; color: #65676b; padding: 20px; font-size: 0.9em; margin-top: 40px; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #26334a;
+}
 
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000008;
+}
+
+header h2 {
+    color: #4267b2;
+    margin: 0;
+    font-size: 25px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #526078;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #4267b2;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 18px;
+    min-height: 75vh;
+}
+
+.card, .publication {
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    border: 1px solid #e6eaf1;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #253b6308;
+}
+
+h1, h2, h3 {
+    color: #263b65;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #4267b2;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+button, .btn {
+    background: #4267b2;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+button:hover, .btn:hover {
+    background: #304f91;
+}
+
+.btn-light {
+    background: #edf2fb;
+    color: #4267b2;
+}
+
+.btn-light:hover {
+    background: #dce7fa;
+}
+
+.link {
+    color: #4267b2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.publication strong {
+    color: #4267b2;
+}
+
+.like-button {
+    background: #edf2fb;
+    color: #4267b2;
+}
+
+.like-button.liked {
+    background: #4267b2;
+    color: white;
+}
+
+.small-text {
+    color: #8993a5;
+    font-size: 12px;
+}
+
+.errorlist {
+    color: #d33;
+}
+
+.messages {
+    background: #eaf2ff;
+    color: #315b9c;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.profile-info {
+    line-height: 2;
+}
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 20px;
+    color: #8993a5;
+    font-size: 13px;
+    border-top: 1px solid #e6eaf1;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>MonFace</h2>
-<nav>
-<a href="{% url 'home' %}">Accueil</a>
-<a href="/profil/">Mon Profil</a>
-<a href="/admin/">Administration</a>
-</nav>
+    <h2>MonFace</h2>
+
+    <nav>
+        {% if request.session.logged_user_id %}
+            <a href="{% url 'home' %}">Accueil</a>
+            <a href="{% url 'profil' %}">Mon Profil</a>
+            <a href="{% url 'publication' %}">Publication</a>
+            <a href="{% url 'logout' %}">Déconnexion</a>
+        {% else %}
+            <a href="{% url 'login' %}">Connexion</a>
+            <a href="{% url 'register' %}">Inscription</a>
+        {% endif %}
+    </nav>
 </header>
+
 <main class="container">
-{% block content %}
-<!-- Le contenu spécifique s'insère ici -->
-{% endblock %}
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
 </main>
+
 <footer>
-<p>&copy; 2026 MonFace Inc. - Cours Django IDIA 2 (Prof. M. TAHRICHI)</p>
+    © 2026 MonFace - Réseau Social IDIA
 </footer>
+
 </body>
 </html>

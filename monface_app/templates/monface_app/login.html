@@ -4,17 +4,27 @@
 
 {% block content %}
 
-<h2>Connexion à MonFace</h2>
+<div class="card" style="max-width:500px;margin:auto;">
 
-<form method="POST">
-    {% csrf_token %}
+    <h2 style="text-align:center;">Connexion</h2>
 
-    {{ form.as_p }}
+    <form method="POST">
+        {% csrf_token %}
 
-    <button type="submit">Se connecter</button>
-</form>
+        {{ form.as_p }}
 
-<p>Vous n'avez pas de compte ?</p>
-<a href="{% url 'register' %}">Créer un compte</a>
+        <button type="submit" style="width:100%;">
+            Se connecter
+        </button>
+    </form>
+
+    <p style="text-align:center;">
+        Vous n'avez pas de compte ?
+        <a href="{% url 'register' %}" class="link">
+            Créer un compte
+        </a>
+    </p>
+
+</div>
 
 {% endblock %}

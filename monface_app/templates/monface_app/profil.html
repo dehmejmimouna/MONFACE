@@ -4,17 +4,38 @@
 
 {% block content %}
 
-<h2>Mon Profil</h2>
+<div class="card">
 
-<p>Nom : {{ utilisateur.username }}</p>
-<p>Email : {{ utilisateur.email }}</p>
-<p>CNE : {{ utilisateur.cne }}</p>
-<p>Filière : {{ utilisateur.filiere }}</p>
-<p>
-<a href="{% url 'modifier_profil' %}">Modifier mon profil</a>
-</p>
-<p>
-<a href="{% url 'logout' %}">Déconnexion</a>
-</p>
+    <h2>Mon Profil</h2>
+
+    <div class="profile-info">
+        <p><strong>Nom :</strong> {{ utilisateur.username }}</p>
+
+        <p><strong>Email :</strong> {{ utilisateur.email }}</p>
+
+        <p><strong>Type de compte :</strong> {{ type_compte }}</p>
+
+        {% if type_compte == 'Étudiant' %}
+            <p><strong>CNE :</strong> {{ details.cne }}</p>
+            <p><strong>Filière :</strong> {{ details.filiere }}</p>
+        {% elif type_compte == 'Employé' %}
+            <p><strong>Matricule :</strong> {{ details.somme }}</p>
+            <p><strong>Département :</strong> {{ details.departement }}</p>
+        {% endif %}
+
+        <p><strong>Date d'inscription :</strong>
+            {{ utilisateur.date_inscription|date:"d/m/Y" }}
+        </p>
+    </div>
+
+    <a href="{% url 'modifier_profil' %}" class="btn">
+        Modifier mon profil
+    </a>
+
+    <a href="{% url 'home' %}" class="btn btn-light">
+        Retour
+    </a>
+
+</div>
 
 {% endblock %}

@@ -4,27 +4,51 @@
 
 {% block content %}
 
+<div class="card" style="max-width:600px;margin:auto;">
+
 <h2>Modifier mon profil</h2>
 
 <form method="POST">
     {% csrf_token %}
 
-    <label>Email :</label>
-    <input type="email" name="email" value="{{ utilisateur.email }}" required>
+    <label>Nom</label>
+    <input type="text" name="username"
+           value="{{ utilisateur.username }}" required>
 
-    <br><br>
+    <label>Email</label>
+    <input type="email" name="email"
+           value="{{ utilisateur.email }}" required>
 
-    <label>CNE :</label>
-    <input type="text" name="cne" value="{{ utilisateur.cne }}" required>
+    {% if type_compte == 'Etudiant' %}
 
-    <br><br>
+        <label>CNE</label>
+        <input type="text" name="cne"
+               value="{{ details.cne }}" required>
 
-    <label>Filière :</label>
-    <input type="text" name="filiere" value="{{ utilisateur.filiere }}" required>
+        <label>Filière</label>
+        <input type="text" name="filiere"
+               value="{{ details.filiere }}" required>
 
-    <br><br>
+    {% elif type_compte == 'Employe' %}
+
+        <label>Matricule</label>
+        <input type="text" name="somme"
+               value="{{ details.somme }}" required>
+
+        <label>Département</label>
+        <input type="text" name="departement"
+               value="{{ details.departement }}" required>
+
+    {% endif %}
 
     <button type="submit">Enregistrer</button>
+
+    <a href="{% url 'profil' %}" class="btn btn-light">
+        Annuler
+    </a>
+
 </form>
+
+</div>
 
 {% endblock %}

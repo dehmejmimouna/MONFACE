@@ -1,15 +1,29 @@
-{% extends 'monface_app/base.html' %}
+{% extends "monface_app/base.html" %}
+
+{% block title %}Nouvelle publication{% endblock %}
 
 {% block content %}
 
-<h2>Ajouter une publication</h2>
+<div class="card" style="max-width:650px;margin:auto;">
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Publier</button>
-</form>
+    <h2>Créer une publication</h2>
 
-<a href="{% url 'home' %}">Retour à l'accueil</a>
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" style="width:100%;">
+            Publier
+        </button>
+    </form>
+
+    <p>
+        <a href="{% url 'home' %}" class="link">
+            Retour à l'accueil
+        </a>
+    </p>
+
+</div>
 
 {% endblock %}
